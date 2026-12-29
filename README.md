@@ -16,7 +16,7 @@ python -m venv .venv
 On Linux and macOS use `.venv/bin/python`. You also need `gcc`; the engine is compiled on first use.
 
 - Tweetfish: http://localhost:8280
-- Loopfish: http://localhost:8280/transformer, or open [looped-transformer/web/play.html](looped-transformer/web/play.html) directly
+- Loopfish: https://cst0313.github.io/tweetfish/loopfish/ with nothing to install, http://localhost:8280/transformer, or open [looped-transformer/web/play.html](looped-transformer/web/play.html) directly
 
 The server listens only on your own machine.
 
@@ -74,13 +74,17 @@ X charges for API use, so check the current prices first. Since February 2026 a 
 
 ## Challenge page
 
-[site/index.html](site/index.html) is static. Its report and submission links point to `REPO`, set near the bottom, and work for the public only once that repository is public.
+[site/index.html](site/index.html) is static. Its report and submission links point to `REPO`, set near the bottom, and open a GitHub issue. It is live at https://cst0313.github.io/tweetfish/, and every push to `main` updates it.
+
+`tools/check_golf.py` compiles and runs C sent in by strangers. Read an entry before running it.
 
 ## Credits
 
 The chess piece drawings are by [Colin M.L. Burnett](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces), used under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). They come with python-chess. Keep the credit on any page or picture that shows them.
 
-`tools/check_golf.py` compiles and runs C sent in by strangers. Read an entry before running it.
+## Licence
+
+The code is under the [MIT licence](LICENSE). The piece drawings are not: they stay under CC BY-SA 3.0, including the copies inside `looped-transformer/web/play.html`.
 
 ## Tests
 
