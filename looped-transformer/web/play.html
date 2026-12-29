@@ -42,6 +42,7 @@ ul{margin:0 0 12px;padding-left:20px}li{margin:0 0 5px}a{color:var(--link)}
 /* wide but short (laptops, phones on their side): text goes beside the board so the board can stay large */
 @media(min-width:760px) and (max-height:780px),(min-width:640px) and (max-height:480px){body{display:grid;grid-template-columns:auto minmax(0,460px);gap:clamp(20px,4vw,56px);justify-content:center;padding:0 20px}.game{width:max(230px,min(600px,100svh - 136px,54vw));margin:0;position:sticky;top:0;align-self:start;padding-top:10px}main{width:auto;margin:0;padding-top:22px}.game:has(#win:not([hidden])){position:static}}
 @media(min-width:640px) and (max-height:480px){.row{min-height:36px}.game{width:max(220px,min(54vw,100svh - 104px));padding-top:4px}.row+#wrap+.row{margin-top:6px}.row .b{min-height:36px;padding:3px 9px;font-size:.88rem}.row .btns{flex-wrap:nowrap;gap:6px}.co,#count{display:none}h1{font-size:1rem}#status{font-size:.88rem;line-height:1.25}}
+.credit{font-size:.82rem;color:var(--dim);margin-top:40px}
 #net{position:relative;background:#000;border-radius:4px;overflow:hidden}#net img,#net canvas{display:block;width:100%;image-rendering:pixelated}#net canvas{position:absolute;inset:0;height:100%}
 #now{font-size:.88rem;color:var(--dim);margin:8px 0 14px;font-variant-numeric:tabular-nums}.plus{color:#4f7fc4;font-weight:650}.minus{color:#c9691a;font-weight:650}
 @media(prefers-color-scheme:dark){.plus{color:#8cb2ec}.minus{color:#e98631}}
@@ -73,6 +74,7 @@ ul{margin:0 0 12px;padding-left:20px}li{margin:0 0 5px}a{color:var(--link)}
 <ul><li>Winning pieces.</li><li>Knights, bishops and pawns in the centre.</li><li>Pawns that move forward.</li><li>A king tucked into a corner while queens are on the board, and in the centre once they are gone.</li></ul>
 <h2>What it doesn't know</h2>
 <ul><li>It does not notice repetition or the 50-move rule.</li><li>It knows no openings and has no memory of the game.</li></ul>
+<p class="credit">Piece drawings by <a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces" target="_blank" rel="noopener">Colin M.L. Burnett</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p>
 </main>
 <script>
 "use strict";

@@ -74,7 +74,11 @@ X charges for API use, so check the current prices first. Since February 2026 a 
 
 ## Challenge page
 
-[site/index.html](site/index.html) is static. Its report and submission links point to `REPO`, set near the bottom, and work for the public only once that repository is public. Before publishing, credit the piece drawings visibly on any hosted play page (Colin M.L. Burnett, CC BY-SA 3.0).
+[site/index.html](site/index.html) is static. Its report and submission links point to `REPO`, set near the bottom, and work for the public only once that repository is public.
+
+## Credits
+
+The chess piece drawings are by [Colin M.L. Burnett](https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces), used under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). They come with python-chess. Keep the credit on any page or picture that shows them.
 
 `tools/check_golf.py` compiles and runs C sent in by strangers. Read an entry before running it.
 
