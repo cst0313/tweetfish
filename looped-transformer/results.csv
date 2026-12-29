@@ -1,0 +1,9 @@
+rung,params_total,params_nonzero,params_ternary,d_model,heads,neurons,depth,check,positions,disagreements,legal_pct,optimal_pct,games_won_pct,iterations_mean,iterations_median,iterations_max
+R1_KQK,56381,1160,750,106,13,221,1,"exact oracle, every white-to-move state",144508,,100.0,46.2971,0.447,,62,76
+R1_KQK,56381,1160,750,106,13,221,2,"exact oracle, every white-to-move state",144508,,100.0,60.2839,61.2935,,288,590
+R2_KRK,44005,1023,675,94,9,197,1,"exact oracle, every white-to-move state",175168,,100.0,44.3254,0.2769,,44,50
+R2_KRK,44005,1023,675,94,9,197,2,"exact oracle, every white-to-move state",175168,,100.0,68.275,43.7728,,211,428
+R3_pawnless,60265,1236,788,110,12,233,2,move and score vs ref/search.py,179087,0,,,,917,812,5708
+R4_full,123861,1852,1159,153,12,351,2,move and score vs ref/search.py,1050000,0,,,,924,697,6171
+R5_loopfish,138264,1990,1230,159,13,378,1,move and score vs ref/search.py,1050000,0,,,,1384,702,238129
+R5_loopfish,138264,1990,1230,159,13,378,2,move and score vs ref/search.py,100000,0,,,,11762,6343,809365

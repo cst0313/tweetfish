@@ -1,0 +1,19 @@
+{
+ "name": "loopfish-d2-vs-stockfish1320",
+ "games": 200,
+ "w": 51,
+ "d": 20,
+ "l": 129,
+ "score": 0.305,
+ "elo": -143,
+ "lo": -195,
+ "hi": -96,
+ "ms_a": 121,
+ "ms_b": 99,
+ "depth_a": 2.0,
+ "depth_b": 20.4,
+ "ends": {
+  "checkmate": 180,
+  "repetition/50": 20
+ }
+}

@@ -1,0 +1,16 @@
+name: Shorter engine
+description: You got it below the current length
+title: "Shorter engine: "
+labels: [golf]
+body:
+  - type: textarea
+    id: source
+    attributes: {label: Source, description: "Plain ASCII C. It must work as engine/engine.c with the same host.c; you may change the seven piece codes.", render: c}
+    validations: {required: true}
+  - type: input
+    id: chars
+    attributes: {label: Number of characters}
+    validations: {required: true}
+  - type: textarea
+    id: codes
+    attributes: {label: New piece codes, description: Only if you changed them.}

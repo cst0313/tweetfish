@@ -1,0 +1,19 @@
+{
+ "name": "loopfish-d3-vs-d2",
+ "games": 100,
+ "w": 51,
+ "d": 47,
+ "l": 2,
+ "score": 0.745,
+ "elo": 186,
+ "lo": 141,
+ "hi": 238,
+ "ms_a": 558,
+ "ms_b": 104,
+ "depth_a": 3.0,
+ "depth_b": 2.0,
+ "ends": {
+  "repetition/50": 47,
+  "checkmate": 53
+ }
+}

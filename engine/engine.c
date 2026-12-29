@@ -1,0 +1,1 @@
+*b;s(c,d,a,B){int i=99,j,x,T,v,w;for(a*=d>4|a>0;i--*d&&a<B;)for(T=b[i],x=22;T*c>0&&--x+22;)for(j=i,w=T/(x*x^7)%2;w;w=!w&T%9)if((w=b[j+=x*c])*-c>4-d&(T%3|x>0&!w+x))b[i]=0,b[j]=T,v=(x*1e12/T-w)*c,v-=v<1e8?s(-c,d-1,v-B,v-a):-d*v,b[i]=T,b[j]=w,v>a?a=v,b[~d]=i<<8|j:0;return a;}

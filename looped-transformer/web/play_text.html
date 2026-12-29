@@ -1,0 +1,16 @@
+<main>
+<h2>The whole network:</h2>
+<div id="net"><img id="weights" alt="Every weight of the network, one pixel each"><canvas id="fire" aria-hidden="true"></canvas></div>
+<p id="now">Rows light up when their neurons fire.</p>
+<h2>Explanation:</h2>
+<p>This is a transformer that does <a href="https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning" target="_blank" rel="noopener">alpha-beta pruning</a>, and nobody trained it! Every number was written by hand. Each pixel in the picture is one number: <span class="plus">blue is +1</span>, <span class="minus">orange is −1</span>, black is 0, and other colours are other numbers. The strip at the top is a header, and the rest is the engine.</p>
+<p>The network runs in a loop. Each pass does one small step: pick a piece, pick a square, or try the move and check that the king is safe. It looks two moves ahead, one for each side (three when few pieces are left), then follows captures for up to four more so it doesn't stop in the middle of a trade.</p>
+<table><tbody>
+<tr><td>Numbers that are not zero</td><td class="n">1,990</td></tr><tr><td>Numbers in total</td><td class="n">138,264</td></tr><tr><td>Neurons</td><td class="n">378</td></tr><tr><td>Attention heads</td><td class="n">13</td></tr>
+</tbody></table>
+<h2>Does it really work?</h2>
+<p>An ordinary program that searches the same way chose the same move in all 1,150,000 tests.</p>
+<h2>What it likes</h2>
+<ul><li>Winning pieces.</li><li>Knights, bishops and pawns in the centre.</li><li>Pawns that move forward.</li><li>A king tucked into a corner while queens are on the board, and in the centre once they are gone.</li></ul>
+<h2>What it doesn't know</h2>
+<ul><li>It does not notice repetition or the 50-move rule.</li><li>It knows no openings and has no memory of the game.</li></ul>

@@ -1,0 +1,21 @@
+{
+ "name": "engine-vs-stockfish1320",
+ "games": 70,
+ "w": 25,
+ "d": 12,
+ "l": 33,
+ "score": 0.4429,
+ "elo": -40,
+ "lo": -117,
+ "hi": 34,
+ "ms_a": 494,
+ "ms_b": 492,
+ "depth_a": 4.5,
+ "depth_b": 24.0,
+ "ends": {
+  "checkmate": 58,
+  "repetition/50": 4,
+  "stalemate": 7,
+  "length": 1
+ }
+}

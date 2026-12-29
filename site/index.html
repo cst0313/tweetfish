@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess in 280 characters</title>
+<meta name="description" content="A chess engine in 273 characters of C. Beat it, break it, or make it shorter.">
+<style>
+:root{--bg:#eef1f3;--ink:#17212b;--dim:#53626f;--line:#c9d2d9;--a:#dde4e9;--b:#c8d3db;--hot:#f0cf65;--hotink:#17212b;--link:#27577c;--field:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a20;--ink:#e6ebef;--dim:#9babb8;--line:#33404b;--a:#1e2730;--b:#28333e;--link:#93c1e6;--field:#1b232b}}
+:root[data-theme=dark]{--bg:#141a20;--ink:#e6ebef;--dim:#9babb8;--line:#33404b;--a:#1e2730;--b:#28333e;--link:#93c1e6;--field:#1b232b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:40px 16px 72px}
+h1{font-size:clamp(1.9rem,6vw,3.3rem);line-height:1.04;letter-spacing:-.03em;font-weight:700;margin:0 0 14px;text-wrap:balance}
+h2{font-size:1.45rem;letter-spacing:-.015em;line-height:1.2;margin:64px 0 10px}
+p{max-width:62ch;margin:0 0 14px}a{color:var(--link)}
+code,.src,textarea,input{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+.src{display:grid;grid-template-columns:repeat(20,1fr);margin:28px 0 0;font-weight:600;font-size:clamp(11px,2.7vw,23px);cursor:default}
+.src span{aspect-ratio:1;display:grid;place-items:center;line-height:1}
+.src .a{background:var(--a)}.src .b{background:var(--b)}.src .on{background:var(--hot);color:var(--hotink)}
+.src .spare{box-shadow:inset 0 0 0 2px var(--hot)}
+.say{min-height:5.2em;margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.say div:first-child{display:flex;gap:6px}.say button{width:40px;height:40px;font:inherit;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:4px;cursor:pointer}
+.say p{margin:6px 0 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.86rem;font-weight:600;color:var(--dim)}td.n,th.n{text-align:right;padding-right:22px}tr.us td{font-weight:650}
+.scroll{overflow-x:auto}.small{font-size:.92rem;color:var(--dim)}
+dl.gaps{margin:18px 0 0}dl.gaps div{display:grid;grid-template-columns:minmax(0,15em) 1fr;gap:4px 24px;padding:11px 0;border-top:1px solid var(--line)}dt{font-weight:650}dd{margin:0}
+form{display:grid;gap:14px;max-width:640px;margin-top:18px}label{display:grid;gap:5px;font-weight:600}label span{font-weight:400;color:var(--dim);font-size:.92rem}
+input,textarea{font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--field);color:var(--ink);width:100%}
+.go{justify-self:start;font:inherit;font-weight:650;padding:10px 18px;border:0;border-radius:4px;background:var(--hot);color:var(--hotink);cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}#msg{min-height:1.6em;margin:0}
+@media(max-width:640px){dl.gaps div{grid-template-columns:1fr}h2{margin-top:48px}}
+</style>
+</head>
+<body>
+<main>
+<h1>A chess engine that fits in a post</h1>
+<p>The search below is 273 characters of C, 7 under the limit. It looks ahead with alpha-beta, follows captures past its horizon, and weighs up material. Beat it, catch it breaking a rule, or make it shorter.</p>
+<div class="src" id="src" aria-hidden="true"></div>
+<div class="say"><div><button id="prev" aria-label="Previous part">←</button><button id="next" aria-label="Next part">→</button></div><p id="say" aria-live="polite"></p></div>
+
+<h2>The trick</h2>
+<p>There is no table of how pieces move and no table of what they are worth. Each piece is one number, <code>T</code>. A piece can step by <code>x</code> squares exactly when <code>T/(x*x^7)</code> is odd, and the size of <code>T</code> is its value. The numbers were found by search: pawn 1.00, knight 3.33, bishop 3.55, rook 5.01, queen 9.16. A pawn that can still move two squares has its own number.</p>
+<p class="small">Those seven numbers arrive with the board, so they are not counted in the 273. Neither is the small host program that reads a position, starts the clock and prints the move. The engine also skips several rules, listed below.</p>
+
+<h2>How strong is it?</h2>
+<p>About <b>1313</b> (1269 to 1357) on Stockfish's own scale: in 200 games against Stockfish 18 limited to 1320 it won 79, drew 38 and lost 83, at half a second a move. That is 4.8 rating points per character.</p>
+<p>Scales disagree at this level. Toledo Nanochess, 1,257 non-blank characters, has 1017 on the CCRL Blitz list. Against it this engine won 11, drew 116 and lost 73, which would put it near 906. Nanochess is the stronger engine, and it used less time: about 0.2 seconds a move to our 0.5.</p>
+<p class="small">The ranges cover luck in the games, not the disagreement between scales. Nanochess's length counts the whole program, board and screen included. The 273 does not count the seven piece numbers or the host.</p>
+
+<h2>Rules it does not know</h2>
+<p>These are known and will stay. An illegal move that comes from one of them is not a new bug, but it still counts as a win for you.</p>
+<dl class="gaps">
+<div><dt>No castling</dt><dd>It never castles. You may, and it copes with the result.</dd></div>
+<div><dt>No en passant</dt><dd>It never captures en passant and does not see you doing it.</dd></div>
+<div><dt>Promotion is an accident</dt><dd>A pawn that reaches the last rank becomes a queen, but the search still thinks it is a pawn.</dd></div>
+<div><dt>Stalemate looks like a win</dt><dd>It believes a player with no moves has lost, so it will happily stalemate you when ahead.</dd></div>
+<div><dt>No memory</dt><dd>It sees one position at a time, so it can walk into a draw by repetition or the 50-move rule.</dd></div>
+<div><dt>Cornered, it cheats</dt><dd>If its only legal move is one it cannot see, it thinks it is mated and plays an illegal move.</dd></div>
+</dl>
+
+<h2>Report an illegal move</h2>
+<p>If it broke a rule for any other reason, that is a real bug. Paste the position from before its move.</p>
+<form id="f" novalidate>
+<label>Position (FEN)<input id="fen" autocomplete="off" spellcheck="false" placeholder="r1b1k2r/ppp5/2p1p2p/1qb3p1/5np1/K4PP1/PPPP3P/R1BQ2NR w kq - 5 19"></label>
+<label>The illegal move<input id="mv" autocomplete="off" spellcheck="false" placeholder="g3f4"></label>
+<label>What is wrong with it?<span>Optional. A link to the game helps.</span><textarea id="why" rows="3"></textarea></label>
+<button class="go">Write the report</button><p id="msg" role="status"></p>
+</form>
+
+<h2>People who beat it</h2>
+<div class="scroll" id="wins"></div>
+<h2>Shorter versions</h2>
+<p>Bring it below 273 characters and keep it playing. An entry must build with the same host, be plain ASCII, and score at least 45% over 100 games against the current version.</p>
+<div class="scroll" id="golf"></div>
+</main>
+<script>
+"use strict";
+const REPO="cst0313/tweetfish";   // "owner/name" once the repository is public; empty = the form copies the report instead
+const PARTS=[
+["*b;", "The board: 120 cells, ten per row, with a border so pieces cannot walk off the edge."],
+["s(c,d,a,B){", "The search. c is the side to move (1 or −1), d the depth left, a and B the alpha-beta window."],
+["int i=99,j,x,T,v,w;", "i is the square a piece leaves, j where it lands, x the step, T the piece, v the score, w what stands on the target square."],
+["for(a*=d>4|a>0;", "In the last 4 plies a player may decline to capture, so the score cannot drop below zero."],
+["i--*d&&a<B;)", "Try every square. Stop as soon as the opponent would avoid this line, or when the depth runs out."],
+["for(T=b[i],x=22;T*c>0&&--x+22;)", "For each piece of our own, try every step from +21 to −21."],
+["for(j=i,w=T/(x*x^7)%2;w;w=!w&T%9)", "The trick: is this step allowed for this piece? Bishops, rooks and queens (T%9 odd) keep sliding until they hit something."],
+["if((w=b[j+=x*c])*-c>4-d", "Take the step and look at what is there. Never our own piece; empty squares only before the last 4 plies."],
+["&(T%3|x>0&!w+x))", "Pawns (T%3 is zero) move by even steps onto empty squares and by odd steps onto enemies."],
+["b[i]=0,b[j]=T,", "Make the move."],
+["v=(x*1e12/T-w)*c,", "Score what was captured, plus a reward for moving forward. Dividing by T makes light pieces keener than heavy ones."],
+["v-=v<1e8?s(-c,d-1,v-B,v-a):-d*v,", "Subtract the opponent's best answer. If the capture was the king, stop: sooner is better."],
+["b[i]=T,b[j]=w,", "Take the move back."],
+["v>a?a=v,b[~d]=i<<8|j:0;", "Remember the best score, and the move that got it."],
+["return a;}", "Done, with 7 characters to spare."]];
+const $=q=>document.getElementById(q),box=$("src");let at=0,k=0;
+PARTS.forEach(([t],p)=>[...t].forEach(ch=>{const e=document.createElement("span");e.textContent=ch;e.dataset.p=p;e.className=((k%20+(k/20|0))%2?"a":"b");k++;box.append(e)}));
+for(;k<280;k++){const e=document.createElement("span");e.className="spare "+((k%20+(k/20|0))%2?"a":"b");box.append(e)}
+function show(p){at=(p+PARTS.length)%PARTS.length;box.querySelectorAll("span").forEach(e=>e.classList.toggle("on",e.dataset.p==at));$("say").textContent=PARTS[at][1]}
+box.addEventListener("pointerover",e=>e.target.dataset.p&&show(+e.target.dataset.p));box.addEventListener("click",e=>e.target.dataset.p&&show(+e.target.dataset.p));
+$("prev").onclick=()=>show(at-1);$("next").onclick=()=>show(at+1);show(6);
+$("f").onsubmit=async ev=>{ev.preventDefault();const fen=$("fen").value.trim().replace(/\s+/g," "),mv=$("mv").value.trim().toLowerCase(),say=t=>$("msg").textContent=t,rows=(fen.split(" ")[0]||"").split("/");
+  const good=rows.length===8&&rows.every(r=>/^[pnbrqkPNBRQK1-8]+$/.test(r)&&[...r].reduce((n,c)=>n+(+c||1),0)===8)&&(fen.split(" ")[0].match(/k/g)||[]).length===1&&(fen.split(" ")[0].match(/K/g)||[]).length===1&&/^[wb]$/.test(fen.split(" ")[1]||"");
+  if(!good){say("That is not a complete FEN. It needs eight ranks, both kings, and w or b for the side to move.");$("fen").focus();return}
+  if(!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(mv)){say("Write the move as two squares, such as g3f4.");$("mv").focus();return}
+  if(REPO){const q=new URLSearchParams({template:"illegal-move.yml",title:"Illegal move: "+mv,fen,move:mv,why:$("why").value});open(`https://github.com/${REPO}/issues/new?${q}`,"_blank","noopener");say("The report is open in a new tab. Submit it there.");return}
+  const t=`Illegal move: ${mv}\nFEN: ${fen}\n${$("why").value}`;try{await navigator.clipboard.writeText(t);say("Report copied. Paste it in a reply to the game thread.")}catch{say(t)}};
+const cell=(r,v,n)=>{const c=r.insertCell();c.textContent=v;if(n)c.className="n"};
+async function board(id,file,cols,empty,row){let d=[];try{d=await(await fetch(file)).json()}catch{}const h=$(id);if(!d.length){h.innerHTML="";const p=document.createElement("p");p.textContent=empty;h.append(p);return}
+  const t=document.createElement("table"),r=t.createTHead().insertRow();cols.forEach(([c,n])=>{const x=document.createElement("th");x.textContent=c;if(n)x.className="n";r.append(x)});const b=t.createTBody();d.forEach(x=>row(b.insertRow(),x));h.replaceChildren(t)}
+board("wins","data/wins.json",[["Who"],["Moves",1],["How"],["Date"]],"Nobody yet. Win a game in the reply thread and your name goes here.",(r,x)=>{cell(r,x.who.map(n=>"@"+n).join(", "));cell(r,x.moves,1);cell(r,x.how);cell(r,x.date)});
+board("golf","data/golf.json",[["Who"],["Characters",1],["Score against 273",1],["Date"]],"No entries yet. The number to beat is 273.",(r,x)=>{cell(r,x.who);cell(r,x.chars,1);cell(r,x.score,1);cell(r,x.date)});
+</script>
+</body>
+</html>

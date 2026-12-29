@@ -1,0 +1,21 @@
+name: Illegal move
+description: The 280-character engine broke a rule of chess
+title: "Illegal move: "
+labels: [illegal-move]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Known gaps: no castling, no en passant, promotion only as a side effect, stalemate counted as a win, no repetition or 50-move rule.
+        If its **only** legal move was one of those, it will play an illegal move. That is expected, and you still win.
+  - type: input
+    id: fen
+    attributes: {label: Position before the move (FEN), placeholder: "r1b1k2r/ppp5/2p1p2p/1qb3p1/5np1/K4PP1/PPPP3P/R1BQ2NR w kq - 5 19"}
+    validations: {required: true}
+  - type: input
+    id: move
+    attributes: {label: The illegal move, placeholder: g3f4}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: What is wrong with it?, description: Optional. A link to the game helps.}

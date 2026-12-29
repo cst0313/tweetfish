@@ -1,0 +1,20 @@
+{
+ "name": "engine-vs-nanochess-fairer",
+ "games": 70,
+ "w": 2,
+ "d": 29,
+ "l": 39,
+ "score": 0.2357,
+ "elo": -204,
+ "lo": -274,
+ "hi": -147,
+ "ms_a": 502,
+ "ms_b": 229,
+ "depth_a": 4.7,
+ "depth_b": 0.0,
+ "ends": {
+  "repetition/50": 23,
+  "checkmate": 41,
+  "stalemate": 6
+ }
+}

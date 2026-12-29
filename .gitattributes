@@ -1,0 +1,2 @@
+# keep every byte as written: the engine length and the weight files are checked exactly
+* -text

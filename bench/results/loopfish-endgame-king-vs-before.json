@@ -1,0 +1,19 @@
+{
+ "name": "loopfish-endgame-king-vs-before",
+ "games": 200,
+ "w": 57,
+ "d": 93,
+ "l": 50,
+ "score": 0.5175,
+ "elo": 12,
+ "lo": -23,
+ "hi": 48,
+ "ms_a": 93,
+ "ms_b": 91,
+ "depth_a": 2.0,
+ "depth_b": 2.0,
+ "ends": {
+  "checkmate": 107,
+  "repetition/50": 93
+ }
+}

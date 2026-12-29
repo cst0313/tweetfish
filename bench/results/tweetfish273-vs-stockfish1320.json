@@ -1,0 +1,21 @@
+{
+ "name": "tweetfish273-vs-stockfish1320",
+ "games": 200,
+ "w": 79,
+ "d": 38,
+ "l": 83,
+ "score": 0.49,
+ "elo": -7,
+ "lo": -51,
+ "hi": 37,
+ "ms_a": 487,
+ "ms_b": 487,
+ "depth_a": 4.0,
+ "depth_b": 25.7,
+ "ends": {
+  "checkmate": 162,
+  "stalemate": 34,
+  "insufficient_material": 1,
+  "repetition/50": 3
+ }
+}

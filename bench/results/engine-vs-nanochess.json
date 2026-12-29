@@ -1,0 +1,20 @@
+{
+ "name": "engine-vs-nanochess",
+ "games": 70,
+ "w": 0,
+ "d": 21,
+ "l": 49,
+ "score": 0.15,
+ "elo": -301,
+ "lo": -389,
+ "hi": -237,
+ "ms_a": 499,
+ "ms_b": 1572,
+ "depth_a": 4.6,
+ "depth_b": 0.0,
+ "ends": {
+  "checkmate": 49,
+  "stalemate": 2,
+  "repetition/50": 19
+ }
+}

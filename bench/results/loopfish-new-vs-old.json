@@ -1,0 +1,19 @@
+{
+ "name": "loopfish-new-vs-old",
+ "games": 100,
+ "w": 86,
+ "d": 12,
+ "l": 2,
+ "score": 0.92,
+ "elo": 424,
+ "lo": 345,
+ "hi": 556,
+ "ms_a": 105,
+ "ms_b": 7,
+ "depth_a": 2.0,
+ "depth_b": 2.0,
+ "ends": {
+  "checkmate": 88,
+  "repetition/50": 12
+ }
+}

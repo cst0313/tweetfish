@@ -1,0 +1,21 @@
+{
+ "name": "tweetfish273-vs-first-version",
+ "games": 200,
+ "w": 62,
+ "d": 101,
+ "l": 37,
+ "score": 0.5625,
+ "elo": 44,
+ "lo": 10,
+ "hi": 78,
+ "ms_a": 492,
+ "ms_b": 494,
+ "depth_a": 4.3,
+ "depth_b": 4.8,
+ "ends": {
+  "checkmate": 99,
+  "stalemate": 35,
+  "repetition/50": 65,
+  "insufficient_material": 1
+ }
+}

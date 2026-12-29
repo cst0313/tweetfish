@@ -1,0 +1,19 @@
+{
+ "name": "nanochess-vs-stockfish1320",
+ "games": 70,
+ "w": 60,
+ "d": 3,
+ "l": 7,
+ "score": 0.8786,
+ "elo": 344,
+ "lo": 247,
+ "hi": 516,
+ "ms_a": 2055,
+ "ms_b": 485,
+ "depth_a": 0.0,
+ "depth_b": 24.7,
+ "ends": {
+  "checkmate": 67,
+  "repetition/50": 3
+ }
+}

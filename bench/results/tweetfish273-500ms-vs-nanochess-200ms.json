@@ -1,0 +1,21 @@
+{
+ "name": "tweetfish273-500ms-vs-nanochess-200ms",
+ "games": 200,
+ "w": 11,
+ "d": 116,
+ "l": 73,
+ "score": 0.345,
+ "elo": -111,
+ "lo": -143,
+ "hi": -82,
+ "ms_a": 497,
+ "ms_b": 199,
+ "depth_a": 4.3,
+ "depth_b": 0.0,
+ "ends": {
+  "repetition/50": 83,
+  "checkmate": 84,
+  "stalemate": 30,
+  "insufficient_material": 3
+ }
+}

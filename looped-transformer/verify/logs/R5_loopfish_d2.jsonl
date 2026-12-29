@@ -1,0 +1,10 @@
+{"net": "R5_loopfish", "depth": 2, "shard": 0, "positions": 10000, "disagreements": 0, "iter_sum": 113137898, "iter_max": 173342, "iter_median": 6343, "net_s": 789, "s": 1270}
+{"net": "R5_loopfish", "depth": 2, "shard": 2, "positions": 10000, "disagreements": 0, "iter_sum": 116047727, "iter_max": 809365, "iter_median": 6153, "net_s": 817, "s": 1321}
+{"net": "R5_loopfish", "depth": 2, "shard": 4, "positions": 10000, "disagreements": 0, "iter_sum": 115858547, "iter_max": 438227, "iter_median": 6195, "net_s": 829, "s": 1327}
+{"net": "R5_loopfish", "depth": 2, "shard": 6, "positions": 10000, "disagreements": 0, "iter_sum": 117635718, "iter_max": 312231, "iter_median": 6288, "net_s": 822, "s": 1328}
+{"net": "R5_loopfish", "depth": 2, "shard": 3, "positions": 10000, "disagreements": 0, "iter_sum": 118279199, "iter_max": 325667, "iter_median": 6283, "net_s": 827, "s": 1337}
+{"net": "R5_loopfish", "depth": 2, "shard": 5, "positions": 10000, "disagreements": 0, "iter_sum": 118201252, "iter_max": 336662, "iter_median": 6744, "net_s": 845, "s": 1347}
+{"net": "R5_loopfish", "depth": 2, "shard": 1, "positions": 10000, "disagreements": 0, "iter_sum": 121224839, "iter_max": 182996, "iter_median": 6471, "net_s": 852, "s": 1361}
+{"net": "R5_loopfish", "depth": 2, "shard": 7, "positions": 10000, "disagreements": 0, "iter_sum": 118197890, "iter_max": 359614, "iter_median": 6548, "net_s": 495, "s": 739}
+{"net": "R5_loopfish", "depth": 2, "shard": 8, "positions": 10000, "disagreements": 0, "iter_sum": 117030232, "iter_max": 238107, "iter_median": 6220, "net_s": 468, "s": 710}
+{"net": "R5_loopfish", "depth": 2, "shard": 9, "positions": 10000, "disagreements": 0, "iter_sum": 120545265, "iter_max": 289521, "iter_median": 6559, "net_s": 478, "s": 727}

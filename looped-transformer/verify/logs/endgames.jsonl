@@ -1,0 +1,4 @@
+{"net": "R1_KQK", "depth": 1, "states": 144508, "legal": 100.0, "optimal": 46.2971, "won": 0.447, "longest_win": 6, "iter_median": 62, "iter_max": 76, "s": 44}
+{"net": "R2_KRK", "depth": 1, "states": 175168, "legal": 100.0, "optimal": 44.3254, "won": 0.2769, "longest_win": 2, "iter_median": 44, "iter_max": 50, "s": 44}
+{"net": "R1_KQK", "depth": 2, "states": 144508, "legal": 100.0, "optimal": 60.2839, "won": 61.2935, "longest_win": 18, "iter_median": 288, "iter_max": 590, "s": 68}
+{"net": "R2_KRK", "depth": 2, "states": 175168, "legal": 100.0, "optimal": 68.275, "won": 43.7728, "longest_win": 22, "iter_median": 211, "iter_max": 428, "s": 36}
